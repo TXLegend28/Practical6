@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class SalesSummary {
     public static void main(String[] args) {
-        // 4 salespeople (columns) and 5 products (rows)
+
         double[][] sales = new double[5][4];
         Scanner input = new Scanner(System.in);
 
@@ -11,7 +11,7 @@ public class SalesSummary {
         System.out.println("product number (1-5), and dollar value.");
         System.out.println("Enter -1 for salesperson to quit.\n");
 
-        // Read sales data
+
         while (true) {
             System.out.print("Enter salesperson number (1-4, or -1 to quit): ");
             int salesperson = input.nextInt();
@@ -20,7 +20,7 @@ public class SalesSummary {
                 break;
             }
 
-            // Validate salesperson number
+
             if (salesperson < 1 || salesperson > 4) {
                 System.out.println("Invalid salesperson number. Must be 1-4.");
                 continue;
@@ -29,7 +29,7 @@ public class SalesSummary {
             System.out.print("Enter product number (1-5): ");
             int product = input.nextInt();
 
-            // Validate product number
+
             if (product < 1 || product > 5) {
                 System.out.println("Invalid product number. Must be 1-5.");
                 continue;
@@ -38,28 +38,27 @@ public class SalesSummary {
             System.out.print("Enter dollar value: $");
             double value = input.nextDouble();
 
-            // Validate dollar value
             if (value < 0) {
                 System.out.println("Dollar value cannot be negative.");
                 continue;
             }
 
-            // Store in array (adjust indices since array is 0-based)
+
             sales[product - 1][salesperson - 1] += value;
         }
 
-        // Calculate totals
+
         double[] productTotals = new double[5];
         double[] salespersonTotals = new double[4];
 
-        // Calculate product totals (row totals)
+
         for (int i = 0; i < 5; i++) {
             for (int j = 0; j < 4; j++) {
                 productTotals[i] += sales[i][j];
             }
         }
 
-        // Calculate salesperson totals (column totals)
+
         for (int j = 0; j < 4; j++) {
             for (int i = 0; i < 5; i++) {
                 salespersonTotals[j] += sales[i][j];
